@@ -1,0 +1,28 @@
+@model IEnumerable<Eventora_Project.Models.Category>
+
+<section class="eventora-about" style="background-color: var(--eventora-page); border-top: 0; padding-bottom: 0;">
+    <div class="container">
+        <div class="eventora-section-eyebrow">Explore</div>
+        <h2 class="eventora-section-title">Event Categories</h2>
+        <p class="eventora-section-text mt-3 mb-4">Browse campus events by category.</p>
+
+        @if (!Model.Any())
+        {
+            <p class="text-muted mb-0">No categories are available right now.</p>
+        }
+        else
+        {
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                @foreach (var category in Model)
+                {
+                    <a class="eventora-feature-pill text-decoration-none"
+                       asp-controller="Student"
+                       asp-action="Dashboard"
+                       asp-route-categoryId="@category.Id">
+                        <i class="bi bi-bookmark"></i> @category.Name
+                    </a>
+                }
+            </div>
+        }
+    </div>
+</section>

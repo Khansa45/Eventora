@@ -116,6 +116,7 @@ WHERE [Id] = @Id AND [SocietyHeadId] = @SocietyHeadId;";
                 return new EventStatusUpdateResult(EventStatusUpdateResultKind.NotFound, null);
             }
 
+
             if (ev.Status != expectedStatus)
             {
                 return new EventStatusUpdateResult(EventStatusUpdateResultKind.Conflict, ev.Title);
@@ -123,7 +124,10 @@ WHERE [Id] = @Id AND [SocietyHeadId] = @SocietyHeadId;";
 
             ev.Status = newStatus;
             await _context.SaveChangesAsync();
-            return new EventStatusUpdateResult(EventStatusUpdateResultKind.Updated, ev.Title);
+            return new EventStatusUpdateResult(
+                EventStatusUpdateResultKind.Updated,
+                ev.Title,
+                ev.SocietyHeadId);
         }
 
         public async Task<EventEditResult> UpdateOwnedEventAndRecalculateSeatsAsync(

@@ -4,12 +4,17 @@ using Eventora_Project.Repositories.Results;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
+using System.Text.Json;
 
 namespace Eventora_Project.Controllers
 {
     [Authorize(Roles = "Student")]
     public class StudentController : Controller
     {
+        private const string RecentlyViewedEventsSessionKeyPrefix = "RecentlyViewedEventIds";
+        private const int RecentlyViewedEventsMaxCount = 5;
+
         private readonly IEventRepository _events;
         private readonly IRegistrationRepository _registrations;
         private readonly ICategoryRepository _categories;
@@ -39,6 +44,7 @@ namespace Eventora_Project.Controllers
             ViewBag.MyRegistrations = registrations;
             ViewBag.RegisteredEventIds = registrations.Select(r => r.EventId).ToList();
             ViewBag.Categories = await _categories.GetOrderedByNameAsync();
+            ViewBag.RecentlyViewedEvents = await GetRecentlyViewedEventsAsync();
 
             return View("StdDashboard", approvedEvents);
         }
@@ -51,6 +57,8 @@ namespace Eventora_Project.Controllers
             var approvedEvent = await _events.GetApprovedByIdAsync(id);
             if (approvedEvent == null)
                 return NotFound();
+
+            TrackRecentlyViewedEvent(id);
 
             var userId = _userManager.GetUserId(User);
             ViewBag.IsRegistered = !string.IsNullOrEmpty(userId)
@@ -186,6 +194,94 @@ namespace Eventora_Project.Controllers
                 RegistrationOutcome.NoSeats => "No seats are available for this event.",
                 _ => "Registration could not be completed. Please try again."
             };
+        }
+
+        private string? GetRecentlyViewedEventsSessionKey()
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            return string.IsNullOrWhiteSpace(userId)
+                ? null
+                : $"{RecentlyViewedEventsSessionKeyPrefix}:{userId}";
+        }
+
+        private List<int> GetRecentlyViewedEventIds()
+        {
+            var sessionKey = GetRecentlyViewedEventsSessionKey();
+            if (string.IsNullOrWhiteSpace(sessionKey))
+                return new List<int>();
+
+            var sessionValue = HttpContext.Session.GetString(sessionKey);
+            if (string.IsNullOrWhiteSpace(sessionValue))
+                return new List<int>();
+
+            try
+            {
+                var ids = JsonSerializer.Deserialize<List<int>>(sessionValue);
+                return ids?
+                    .Where(id => id > 0)
+                    .Distinct()
+                    .Take(RecentlyViewedEventsMaxCount)
+                    .ToList() ?? new List<int>();
+            }
+            catch (JsonException)
+            {
+                HttpContext.Session.Remove(sessionKey);
+                return new List<int>();
+            }
+        }
+
+        private void TrackRecentlyViewedEvent(int eventId)
+        {
+            if (eventId <= 0)
+                return;
+
+            var sessionKey = GetRecentlyViewedEventsSessionKey();
+            if (string.IsNullOrWhiteSpace(sessionKey))
+                return;
+
+            var ids = GetRecentlyViewedEventIds();
+            ids.RemoveAll(id => id == eventId);
+            ids.Insert(0, eventId);
+
+            if (ids.Count > RecentlyViewedEventsMaxCount)
+                ids = ids.Take(RecentlyViewedEventsMaxCount).ToList();
+
+            HttpContext.Session.SetString(sessionKey, JsonSerializer.Serialize(ids));
+        }
+
+        private async Task<List<Event>> GetRecentlyViewedEventsAsync()
+        {
+            var ids = GetRecentlyViewedEventIds();
+            if (ids.Count == 0)
+                return new List<Event>();
+
+            var events = new List<Event>();
+            var validIds = new List<int>();
+
+            foreach (var id in ids)
+            {
+                var approvedEvent = await _events.GetApprovedByIdAsync(id);
+                if (approvedEvent == null)
+                    continue;
+
+                events.Add(approvedEvent);
+                validIds.Add(id);
+            }
+
+            var sessionKey = GetRecentlyViewedEventsSessionKey();
+            if (!string.IsNullOrWhiteSpace(sessionKey))
+            {
+                if (validIds.Count == 0)
+                {
+                    HttpContext.Session.Remove(sessionKey);
+                }
+                else if (!validIds.SequenceEqual(ids))
+                {
+                    HttpContext.Session.SetString(sessionKey, JsonSerializer.Serialize(validIds));
+                }
+            }
+
+            return events;
         }
     }
 }

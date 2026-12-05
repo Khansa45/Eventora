@@ -7,5 +7,8 @@ namespace Eventora_Project.Repositories.Results
         Conflict
     }
 
-    public sealed record EventStatusUpdateResult(EventStatusUpdateResultKind Kind, string? Title);
+    public sealed record EventStatusUpdateResult(
+        EventStatusUpdateResultKind Kind,
+        string? Title,
+        string? SocietyHeadId = null);
 }

@@ -4,6 +4,7 @@
     Layout = "_ScriptSectionsLayout";
     var myRegistrations = ViewBag.MyRegistrations as List<Eventora_Project.Models.Registration> ?? new List<Eventora_Project.Models.Registration>();
     var categories = ViewBag.Categories as List<Eventora_Project.Models.Category> ?? new List<Eventora_Project.Models.Category>();
+    var recentlyViewedEvents = ViewBag.RecentlyViewedEvents as List<Eventora_Project.Models.Event> ?? new List<Eventora_Project.Models.Event>();
     int availableCount = Model.Count();
     int regCount = myRegistrations.Count;
     int upcomingCount = Model.Count(e => e.EventDate >= DateTime.Now);
@@ -583,6 +584,57 @@
 
             @Html.AntiForgeryToken()
             <div id="ajaxMessage" class="mt-3" aria-live="polite"></div>
+
+            <!-- Recently Viewed Events Section -->
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="section-heading dashboard-section-title"><i class="bi bi-clock-history"></i> Recently Viewed Events</h2>
+                <span class="text-muted small">Last @recentlyViewedEvents.Count viewed event(s)</span>
+            </div>
+
+            <div class="table-card dashboard-card mb-5">
+                <div class="table-responsive">
+                    <table class="table table-custom">
+                        <thead>
+                            <tr>
+                                <th>Event Name</th>
+                                <th>Category</th>
+                                <th>Date</th>
+                                <th>Location</th>
+                                <th class="text-end">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (!recentlyViewedEvents.Any())
+                            {
+                                <tr>
+                                    <td colspan="5" class="text-center py-4 text-muted">
+                                        Events you view will appear here for quick access.
+                                    </td>
+                                </tr>
+                            }
+                            else
+                            {
+                                foreach (var ev in recentlyViewedEvents)
+                                {
+                                    <tr>
+                                        <td class="fw-bold">
+                                            <i class="bi bi-calendar-event table-event-icon"></i> @ev.Title
+                                        </td>
+                                        <td><span class="badge bg-light text-dark">@(ev.Category?.Name ?? "General")</span></td>
+                                        <td class="text-muted">@ev.EventDate.ToString("dd MMM yyyy, hh:mm tt")</td>
+                                        <td class="text-muted">@ev.Venue, @ev.City</td>
+                                        <td class="text-end">
+                                            <button type="button" class="btn-card-details js-view-details py-2 px-3" style="width: auto; display: inline-block;" data-event-id="@ev.Id">
+                                                <i class="bi bi-info-circle me-1"></i> View Details
+                                            </button>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
 
             <!-- Approved Events Section -->
             <div class="d-flex justify-content-between align-items-center mb-3">

@@ -1,0 +1,859 @@
+{
+  "generatedAt": "2026-11-24T09:57:58.287Z",
+  "results": [
+    {
+      "role": "Admin",
+      "key": "admin",
+      "viewport": "375",
+      "layout": {
+        "viewportWidth": 375,
+        "documentScrollWidth": 375,
+        "bodyScrollWidth": 375,
+        "horizontalOverflow": false,
+        "overflowOffenders": [
+          {
+            "tag": "TABLE",
+            "cls": "table table-custom",
+            "left": 15,
+            "right": 721
+          },
+          {
+            "tag": "THEAD",
+            "cls": "",
+            "left": 15,
+            "right": 721
+          },
+          {
+            "tag": "TR",
+            "cls": "",
+            "left": 15,
+            "right": 721
+          },
+          {
+            "tag": "TH",
+            "cls": "",
+            "left": 277,
+            "right": 389
+          },
+          {
+            "tag": "TH",
+            "cls": "",
+            "left": 389,
+            "right": 494
+          },
+          {
+            "tag": "TH",
+            "cls": "text-end",
+            "left": 494,
+            "right": 721
+          },
+          {
+            "tag": "TBODY",
+            "cls": "",
+            "left": 15,
+            "right": 721
+          },
+          {
+            "tag": "TR",
+            "cls": "",
+            "left": 15,
+            "right": 721
+          },
+          {
+            "tag": "TD",
+            "cls": "text-muted",
+            "left": 277,
+            "right": 389
+          },
+          {
+            "tag": "TD",
+            "cls": "",
+            "left": 389,
+            "right": 494
+          },
+          {
+            "tag": "SPAN",
+            "cls": "badge-pending",
+            "left": 410,
+            "right": 473
+          },
+          {
+            "tag": "TD",
+            "cls": "text-end",
+            "left": 494,
+            "right": 721
+          }
+        ],
+        "fontFamily": "Inter, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+        "counts": {
+          "navLinks": 8,
+          "statCards": 4,
+          "tables": 2,
+          "tableRows": 5,
+          "forms": 8,
+          "buttons": 22,
+          "cards": 4
+        },
+        "sidebarVisible": false,
+        "navToggleVisible": true,
+        "logoutVisible": false,
+        "sidebarRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "mainRect": {
+          "left": 0,
+          "right": 375,
+          "top": 0,
+          "bottom": 1702
+        },
+        "topbarBottom": 71,
+        "contentTop": 71,
+        "cardOverlap": false,
+        "tableVisible": true,
+        "scrollHeight": 1702
+      },
+      "offcanvas": {
+        "opened": {
+          "shown": true,
+          "linkCount": 4,
+          "logoutCount": 1,
+          "visible": true
+        },
+        "closed": true
+      },
+      "modal": {
+        "found": true,
+        "target": "#eventDetails-1003",
+        "opened": {
+          "shown": true,
+          "bodyText": "VENUE\nVC Lawn, Lahore\nDATE\n30 Nov 2026\nCATEGORY\nCultural\nSOCIETY HEAD\nDevelopment Society Head\nDESCRIPTION\nOld campus , Anarkali\nSTATUS\n• Ap"
+        },
+        "closed": true
+      },
+      "screenshotBytes": 103008,
+      "screenshot": "C:\\Users\\User\\Desktop\\5th sem\\Web\\Eventora Project\\test-results\\visual-regression-fix\\admin-375.png"
+    },
+    {
+      "role": "Admin",
+      "key": "admin",
+      "viewport": "768",
+      "layout": {
+        "viewportWidth": 753,
+        "documentScrollWidth": 753,
+        "bodyScrollWidth": 753,
+        "horizontalOverflow": false,
+        "overflowOffenders": [
+          {
+            "tag": "TABLE",
+            "cls": "table table-custom",
+            "left": 17,
+            "right": 816
+          },
+          {
+            "tag": "THEAD",
+            "cls": "",
+            "left": 17,
+            "right": 816
+          },
+          {
+            "tag": "TR",
+            "cls": "",
+            "left": 17,
+            "right": 816
+          },
+          {
+            "tag": "TH",
+            "cls": "text-end",
+            "left": 559,
+            "right": 816
+          },
+          {
+            "tag": "TBODY",
+            "cls": "",
+            "left": 17,
+            "right": 816
+          },
+          {
+            "tag": "TR",
+            "cls": "",
+            "left": 17,
+            "right": 816
+          },
+          {
+            "tag": "TD",
+            "cls": "text-end",
+            "left": 559,
+            "right": 816
+          },
+          {
+            "tag": "DIV",
+            "cls": "d-inline-flex gap-2",
+            "left": 583,
+            "right": 792
+          },
+          {
+            "tag": "FORM",
+            "cls": "m-0",
+            "left": 701,
+            "right": 792
+          },
+          {
+            "tag": "BUTTON",
+            "cls": "btn-reject",
+            "left": 701,
+            "right": 792
+          },
+          {
+            "tag": "TABLE",
+            "cls": "table table-custom",
+            "left": 17,
+            "right": 865
+          },
+          {
+            "tag": "THEAD",
+            "cls": "",
+            "left": 17,
+            "right": 865
+          }
+        ],
+        "fontFamily": "Inter, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+        "counts": {
+          "navLinks": 8,
+          "statCards": 4,
+          "tables": 2,
+          "tableRows": 5,
+          "forms": 8,
+          "buttons": 22,
+          "cards": 4
+        },
+        "sidebarVisible": false,
+        "navToggleVisible": true,
+        "logoutVisible": false,
+        "sidebarRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "mainRect": {
+          "left": 0,
+          "right": 753,
+          "top": 0,
+          "bottom": 1560
+        },
+        "topbarBottom": 75,
+        "contentTop": 75,
+        "cardOverlap": false,
+        "tableVisible": true,
+        "scrollHeight": 1560
+      },
+      "offcanvas": {
+        "opened": {
+          "shown": true,
+          "linkCount": 4,
+          "logoutCount": 1,
+          "visible": true
+        },
+        "closed": true
+      },
+      "modal": {
+        "found": true,
+        "target": "#eventDetails-1003",
+        "opened": {
+          "shown": true,
+          "bodyText": "VENUE\nVC Lawn, Lahore\nDATE\n30 Nov 2026\nCATEGORY\nCultural\nSOCIETY HEAD\nDevelopment Society Head\nDESCRIPTION\nOld campus , Anarkali\nSTATUS\n• Ap"
+        },
+        "closed": true
+      },
+      "screenshotBytes": 145656,
+      "screenshot": "C:\\Users\\User\\Desktop\\5th sem\\Web\\Eventora Project\\test-results\\visual-regression-fix\\admin-768.png"
+    },
+    {
+      "role": "Admin",
+      "key": "admin",
+      "viewport": "1440",
+      "layout": {
+        "viewportWidth": 1425,
+        "documentScrollWidth": 1425,
+        "bodyScrollWidth": 1425,
+        "horizontalOverflow": false,
+        "overflowOffenders": [],
+        "fontFamily": "Inter, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+        "counts": {
+          "navLinks": 8,
+          "statCards": 4,
+          "tables": 2,
+          "tableRows": 5,
+          "forms": 8,
+          "buttons": 22,
+          "cards": 4
+        },
+        "sidebarVisible": true,
+        "navToggleVisible": false,
+        "logoutVisible": true,
+        "sidebarRect": {
+          "left": 0,
+          "right": 260,
+          "top": 0,
+          "bottom": 900
+        },
+        "mainRect": {
+          "left": 260,
+          "right": 1425,
+          "top": 0,
+          "bottom": 1198
+        },
+        "topbarBottom": 74,
+        "contentTop": 74,
+        "cardOverlap": false,
+        "tableVisible": true,
+        "scrollHeight": 1198
+      },
+      "offcanvas": {
+        "opened": {
+          "shown": true,
+          "linkCount": 4,
+          "logoutCount": 1,
+          "visible": true
+        },
+        "closed": true
+      },
+      "modal": {
+        "found": true,
+        "target": "#eventDetails-1003",
+        "opened": {
+          "shown": true,
+          "bodyText": "VENUE\nVC Lawn, Lahore\nDATE\n30 Nov 2026\nCATEGORY\nCultural\nSOCIETY HEAD\nDevelopment Society Head\nDESCRIPTION\nOld campus , Anarkali\nSTATUS\n• Ap"
+        },
+        "closed": true
+      },
+      "screenshotBytes": 166740,
+      "screenshot": "C:\\Users\\User\\Desktop\\5th sem\\Web\\Eventora Project\\test-results\\visual-regression-fix\\admin-1440.png"
+    },
+    {
+      "role": "Society Head",
+      "key": "head",
+      "viewport": "375",
+      "layout": {
+        "viewportWidth": 375,
+        "documentScrollWidth": 375,
+        "bodyScrollWidth": 375,
+        "horizontalOverflow": false,
+        "overflowOffenders": [
+          {
+            "tag": "TABLE",
+            "cls": "table align-middle mb-0",
+            "left": 14,
+            "right": 699
+          },
+          {
+            "tag": "THEAD",
+            "cls": "table-light",
+            "left": 14,
+            "right": 699
+          },
+          {
+            "tag": "TR",
+            "cls": "",
+            "left": 14,
+            "right": 699
+          },
+          {
+            "tag": "TH",
+            "cls": "py-3",
+            "left": 334,
+            "right": 454
+          },
+          {
+            "tag": "TH",
+            "cls": "py-3",
+            "left": 454,
+            "right": 532
+          },
+          {
+            "tag": "TH",
+            "cls": "py-3",
+            "left": 532,
+            "right": 619
+          },
+          {
+            "tag": "TH",
+            "cls": "py-3 text-end px-3",
+            "left": 619,
+            "right": 699
+          },
+          {
+            "tag": "TBODY",
+            "cls": "",
+            "left": 14,
+            "right": 699
+          },
+          {
+            "tag": "TR",
+            "cls": "",
+            "left": 14,
+            "right": 699
+          },
+          {
+            "tag": "TD",
+            "cls": "text-center py-4 text-muted",
+            "left": 14,
+            "right": 699
+          },
+          {
+            "tag": "STRONG",
+            "cls": "",
+            "left": 311,
+            "right": 435
+          }
+        ],
+        "fontFamily": "Inter, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+        "counts": {
+          "navLinks": 7,
+          "statCards": 0,
+          "tables": 1,
+          "tableRows": 1,
+          "forms": 4,
+          "buttons": 11,
+          "cards": 1
+        },
+        "sidebarVisible": false,
+        "navToggleVisible": true,
+        "logoutVisible": true,
+        "sidebarRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "mainRect": {
+          "left": 0,
+          "right": 375,
+          "top": 83,
+          "bottom": 895
+        },
+        "topbarBottom": 83,
+        "contentTop": 83,
+        "cardOverlap": false,
+        "tableVisible": true,
+        "scrollHeight": 895
+      },
+      "offcanvas": {
+        "opened": {
+          "shown": true,
+          "linkCount": 4,
+          "logoutCount": 1,
+          "visible": true
+        },
+        "closed": true
+      },
+      "modal": {
+        "found": true,
+        "target": "#createEventModal",
+        "opened": {
+          "shown": true,
+          "bodyText": "Event Title\nCategory\nTechnology\nSports\nCultural\nAcademic\nDate & Time\nVenue\nCity\nSeats\nDescription"
+        },
+        "closed": true
+      },
+      "screenshotBytes": 37384,
+      "screenshot": "C:\\Users\\User\\Desktop\\5th sem\\Web\\Eventora Project\\test-results\\visual-regression-fix\\head-375.png"
+    },
+    {
+      "role": "Society Head",
+      "key": "head",
+      "viewport": "768",
+      "layout": {
+        "viewportWidth": 753,
+        "documentScrollWidth": 753,
+        "bodyScrollWidth": 753,
+        "horizontalOverflow": false,
+        "overflowOffenders": [
+          {
+            "tag": "TABLE",
+            "cls": "table align-middle mb-0",
+            "left": 16,
+            "right": 799
+          },
+          {
+            "tag": "THEAD",
+            "cls": "table-light",
+            "left": 16,
+            "right": 799
+          },
+          {
+            "tag": "TR",
+            "cls": "",
+            "left": 16,
+            "right": 799
+          },
+          {
+            "tag": "TH",
+            "cls": "py-3 text-end px-3",
+            "left": 707,
+            "right": 799
+          },
+          {
+            "tag": "TBODY",
+            "cls": "",
+            "left": 16,
+            "right": 799
+          },
+          {
+            "tag": "TR",
+            "cls": "",
+            "left": 16,
+            "right": 799
+          },
+          {
+            "tag": "TD",
+            "cls": "text-center py-4 text-muted",
+            "left": 16,
+            "right": 799
+          }
+        ],
+        "fontFamily": "Inter, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+        "counts": {
+          "navLinks": 7,
+          "statCards": 0,
+          "tables": 1,
+          "tableRows": 1,
+          "forms": 4,
+          "buttons": 11,
+          "cards": 1
+        },
+        "sidebarVisible": false,
+        "navToggleVisible": true,
+        "logoutVisible": true,
+        "sidebarRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "mainRect": {
+          "left": 0,
+          "right": 753,
+          "top": 75,
+          "bottom": 1099
+        },
+        "topbarBottom": 75,
+        "contentTop": 75,
+        "cardOverlap": false,
+        "tableVisible": true,
+        "scrollHeight": 1099
+      },
+      "offcanvas": {
+        "opened": {
+          "shown": true,
+          "linkCount": 4,
+          "logoutCount": 1,
+          "visible": true
+        },
+        "closed": true
+      },
+      "modal": {
+        "found": true,
+        "target": "#createEventModal",
+        "opened": {
+          "shown": true,
+          "bodyText": "Event Title\nCategory\nTechnology\nSports\nCultural\nAcademic\nDate & Time\nVenue\nCity\nSeats\nDescription"
+        },
+        "closed": true
+      },
+      "screenshotBytes": 49561,
+      "screenshot": "C:\\Users\\User\\Desktop\\5th sem\\Web\\Eventora Project\\test-results\\visual-regression-fix\\head-768.png"
+    },
+    {
+      "role": "Society Head",
+      "key": "head",
+      "viewport": "1440",
+      "layout": {
+        "viewportWidth": 1425,
+        "documentScrollWidth": 1425,
+        "bodyScrollWidth": 1425,
+        "horizontalOverflow": false,
+        "overflowOffenders": [],
+        "fontFamily": "Inter, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+        "counts": {
+          "navLinks": 7,
+          "statCards": 0,
+          "tables": 1,
+          "tableRows": 1,
+          "forms": 4,
+          "buttons": 11,
+          "cards": 1
+        },
+        "sidebarVisible": true,
+        "navToggleVisible": false,
+        "logoutVisible": true,
+        "sidebarRect": {
+          "left": 0,
+          "right": 260,
+          "top": 0,
+          "bottom": 900
+        },
+        "mainRect": {
+          "left": 260,
+          "right": 1425,
+          "top": 74,
+          "bottom": 974
+        },
+        "topbarBottom": 74,
+        "contentTop": 74,
+        "cardOverlap": false,
+        "tableVisible": true,
+        "scrollHeight": 974
+      },
+      "offcanvas": {
+        "opened": {
+          "shown": true,
+          "linkCount": 4,
+          "logoutCount": 1,
+          "visible": true
+        },
+        "closed": true
+      },
+      "modal": {
+        "found": true,
+        "target": "#createEventModal",
+        "opened": {
+          "shown": true,
+          "bodyText": "Event Title\nCategory\nTechnology\nSports\nCultural\nAcademic\nDate & Time\nVenue\nCity\nSeats\nDescription"
+        },
+        "closed": true
+      },
+      "screenshotBytes": 57796,
+      "screenshot": "C:\\Users\\User\\Desktop\\5th sem\\Web\\Eventora Project\\test-results\\visual-regression-fix\\head-1440.png"
+    },
+    {
+      "role": "Student",
+      "key": "student",
+      "viewport": "375",
+      "layout": {
+        "viewportWidth": 375,
+        "documentScrollWidth": 375,
+        "bodyScrollWidth": 375,
+        "horizontalOverflow": false,
+        "overflowOffenders": [
+          {
+            "tag": "TABLE",
+            "cls": "table table-custom",
+            "left": 15,
+            "right": 522
+          },
+          {
+            "tag": "THEAD",
+            "cls": "",
+            "left": 15,
+            "right": 522
+          },
+          {
+            "tag": "TR",
+            "cls": "",
+            "left": 15,
+            "right": 522
+          },
+          {
+            "tag": "TH",
+            "cls": "",
+            "left": 349,
+            "right": 436
+          },
+          {
+            "tag": "TH",
+            "cls": "text-end",
+            "left": 436,
+            "right": 522
+          },
+          {
+            "tag": "TBODY",
+            "cls": "",
+            "left": 15,
+            "right": 522
+          },
+          {
+            "tag": "TR",
+            "cls": "",
+            "left": 15,
+            "right": 522
+          },
+          {
+            "tag": "TD",
+            "cls": "text-center py-4 text-muted",
+            "left": 15,
+            "right": 522
+          }
+        ],
+        "fontFamily": "Inter, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+        "counts": {
+          "navLinks": 7,
+          "statCards": 3,
+          "tables": 1,
+          "tableRows": 1,
+          "forms": 6,
+          "buttons": 13,
+          "cards": 8
+        },
+        "sidebarVisible": false,
+        "navToggleVisible": true,
+        "logoutVisible": true,
+        "sidebarRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "mainRect": null,
+        "topbarBottom": 70,
+        "contentTop": 70,
+        "cardOverlap": false,
+        "tableVisible": true,
+        "scrollHeight": 2231
+      },
+      "offcanvas": {
+        "opened": {
+          "shown": true,
+          "linkCount": 4,
+          "logoutCount": 1,
+          "visible": true
+        },
+        "closed": true
+      },
+      "modal": {
+        "found": true,
+        "target": "#studentEventDetailsModal",
+        "opened": {
+          "shown": true,
+          "bodyText": "VENUE\nVC Lawn, Lahore\nDATE\n30 November 2026, 12:48 PM\nCATEGORY\nCultural\nSEATS AVAILABLE\n99\nDESCRIPTION\nOld campus , Anarkali\nREGISTRATION\n R"
+        },
+        "closed": true
+      },
+      "screenshotBytes": 127662,
+      "screenshot": "C:\\Users\\User\\Desktop\\5th sem\\Web\\Eventora Project\\test-results\\visual-regression-fix\\student-375.png"
+    },
+    {
+      "role": "Student",
+      "key": "student",
+      "viewport": "768",
+      "layout": {
+        "viewportWidth": 753,
+        "documentScrollWidth": 753,
+        "bodyScrollWidth": 753,
+        "horizontalOverflow": false,
+        "overflowOffenders": [],
+        "fontFamily": "Inter, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+        "counts": {
+          "navLinks": 7,
+          "statCards": 3,
+          "tables": 1,
+          "tableRows": 1,
+          "forms": 6,
+          "buttons": 13,
+          "cards": 8
+        },
+        "sidebarVisible": false,
+        "navToggleVisible": true,
+        "logoutVisible": true,
+        "sidebarRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "mainRect": null,
+        "topbarBottom": 70,
+        "contentTop": 70,
+        "cardOverlap": false,
+        "tableVisible": true,
+        "scrollHeight": 1200
+      },
+      "offcanvas": {
+        "opened": {
+          "shown": true,
+          "linkCount": 4,
+          "logoutCount": 1,
+          "visible": true
+        },
+        "closed": true
+      },
+      "modal": {
+        "found": true,
+        "target": "#studentEventDetailsModal",
+        "opened": {
+          "shown": true,
+          "bodyText": "VENUE\nVC Lawn, Lahore\nDATE\n30 November 2026, 12:48 PM\nCATEGORY\nCultural\nSEATS AVAILABLE\n99\nDESCRIPTION\nOld campus , Anarkali\nREGISTRATION\n R"
+        },
+        "closed": true
+      },
+      "screenshotBytes": 128122,
+      "screenshot": "C:\\Users\\User\\Desktop\\5th sem\\Web\\Eventora Project\\test-results\\visual-regression-fix\\student-768.png"
+    },
+    {
+      "role": "Student",
+      "key": "student",
+      "viewport": "1440",
+      "layout": {
+        "viewportWidth": 1425,
+        "documentScrollWidth": 1425,
+        "bodyScrollWidth": 1425,
+        "horizontalOverflow": false,
+        "overflowOffenders": [],
+        "fontFamily": "Inter, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+        "counts": {
+          "navLinks": 7,
+          "statCards": 3,
+          "tables": 1,
+          "tableRows": 1,
+          "forms": 6,
+          "buttons": 13,
+          "cards": 8
+        },
+        "sidebarVisible": true,
+        "navToggleVisible": false,
+        "logoutVisible": true,
+        "sidebarRect": {
+          "left": 0,
+          "right": 260,
+          "top": 0,
+          "bottom": 900
+        },
+        "mainRect": null,
+        "topbarBottom": 70,
+        "contentTop": 70,
+        "cardOverlap": false,
+        "tableVisible": true,
+        "scrollHeight": 1173
+      },
+      "offcanvas": {
+        "opened": {
+          "shown": true,
+          "linkCount": 4,
+          "logoutCount": 1,
+          "visible": true
+        },
+        "closed": true
+      },
+      "modal": {
+        "found": true,
+        "target": "#studentEventDetailsModal",
+        "opened": {
+          "shown": true,
+          "bodyText": "VENUE\nVC Lawn, Lahore\nDATE\n30 November 2026, 12:48 PM\nCATEGORY\nCultural\nSEATS AVAILABLE\n99\nDESCRIPTION\nOld campus , Anarkali\nREGISTRATION\n R"
+        },
+        "closed": true
+      },
+      "screenshotBytes": 112613,
+      "screenshot": "C:\\Users\\User\\Desktop\\5th sem\\Web\\Eventora Project\\test-results\\visual-regression-fix\\student-1440.png"
+    }
+  ],
+  "events": {
+    "consoleErrors": [],
+    "exceptions": [],
+    "loadingFailed": [],
+    "httpErrors": []
+  }
+}

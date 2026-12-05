@@ -1,11 +1,16 @@
 ﻿using Eventora_Project.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using System.Text.RegularExpressions;
 
 namespace Eventora_Project.Controllers
 {
     public class AccountController : Controller
     {
+        private static readonly Regex StudentEmailPattern = new(
+            @"^bs(?:e|cs|ai|it)f[0-9]{2}[ma][0-9]{3}@pucit\.edu\.pk\z",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
+
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly SignInManager<ApplicationUser> _signInManager;
         private readonly RoleManager<IdentityRole> _roleManager;
@@ -78,7 +83,7 @@ namespace Eventora_Project.Controllers
                 return View(model);
 
             var fullName = model.FullName.Trim();
-            var email = model.Email.Trim();
+            var email = model.Email.Trim().ToLowerInvariant();
             var studentId = model.StudentId.Trim();
 
             if (string.IsNullOrWhiteSpace(fullName) ||
@@ -86,6 +91,12 @@ namespace Eventora_Project.Controllers
                 string.IsNullOrWhiteSpace(studentId))
             {
                 TempData["Error"] = "Full name, email address and student ID are required.";
+                return View(model);
+            }
+
+            if (!StudentEmailPattern.IsMatch(email))
+            {
+                ModelState.AddModelError(nameof(model.Email), "Enter a valid PUCIT student email, e.g. bsef24m001@pucit.edu.pk.");
                 return View(model);
             }
 

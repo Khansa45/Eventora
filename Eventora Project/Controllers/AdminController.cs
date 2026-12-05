@@ -1,6 +1,7 @@
 ﻿using Eventora_Project.Models;
 using Eventora_Project.Repositories.Interfaces;
 using Eventora_Project.Repositories.Results;
+using Eventora_Project.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -10,10 +11,14 @@ namespace Eventora_Project.Controllers
     public class AdminController : Controller
     {
         private readonly IEventRepository _events;
+        private readonly IEventStatusNotificationSender _notificationSender;
 
-        public AdminController(IEventRepository events)
+        public AdminController(
+            IEventRepository events,
+            IEventStatusNotificationSender notificationSender)
         {
             _events = events;
+            _notificationSender = notificationSender;
         }
 
         // READ: All events & stats
@@ -42,9 +47,14 @@ namespace Eventora_Project.Controllers
             {
                 TempData["Error"] = $"'{result.Title}' is no longer pending.";
             }
-            else
+            else if (result.Kind == EventStatusUpdateResultKind.Updated)
             {
                 TempData["Success"] = $"'{result.Title}' approved!";
+                await _notificationSender.SendStatusChangedAsync(
+                    result.SocietyHeadId,
+                    result.Title,
+                    "Approved",
+                    HttpContext.RequestAborted);
             }
 
             return RedirectToAction(nameof(Dashboard));
@@ -64,9 +74,14 @@ namespace Eventora_Project.Controllers
             {
                 TempData["Error"] = $"'{result.Title}' is no longer pending.";
             }
-            else
+            else if (result.Kind == EventStatusUpdateResultKind.Updated)
             {
                 TempData["Success"] = $"'{result.Title}' rejected.";
+                await _notificationSender.SendStatusChangedAsync(
+                    result.SocietyHeadId,
+                    result.Title,
+                    "Rejected",
+                    HttpContext.RequestAborted);
             }
 
             return RedirectToAction(nameof(Dashboard));
