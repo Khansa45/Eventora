@@ -38,6 +38,36 @@ namespace Eventora_Project.Repositories
                 .FirstOrDefaultAsync(r => r.Id == registrationId && r.StudentId == studentId);
         }
 
+        public async Task<RegistrationOverviewPage?> GetOverviewForEventAsync(int eventId, int page, int pageSize)
+        {
+            var eventOverview = await _context.Events
+                .AsNoTracking()
+                .Where(e => e.Id == eventId)
+                .Select(e => new { e.Id, TotalCount = e.Registrations.Count() })
+                .FirstOrDefaultAsync();
+
+            if (eventOverview == null)
+            {
+                return null;
+            }
+
+            var items = await _context.Registrations
+                .AsNoTracking()
+                .Where(r => r.EventId == eventId)
+                .OrderByDescending(r => r.RegisteredAt)
+                .ThenByDescending(r => r.Id)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .Select(r => new RegistrationOverviewItem(
+                    r.Id,
+                    r.Student == null ? string.Empty : r.Student.FullName,
+                    r.RegisteredAt,
+                    r.Status))
+                .ToListAsync();
+
+            return new RegistrationOverviewPage(eventId, page, pageSize, eventOverview.TotalCount, items);
+        }
+
         public async Task<RegistrationOutcome> TryRegisterWithSeatDecrementAsync(
             int eventId,
             string studentId,

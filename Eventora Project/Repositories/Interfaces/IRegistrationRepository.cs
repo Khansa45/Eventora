@@ -11,6 +11,8 @@ namespace Eventora_Project.Repositories.Interfaces
 
         Task<Registration?> GetByIdAndStudentAsync(int registrationId, string studentId);
 
+        Task<RegistrationOverviewPage?> GetOverviewForEventAsync(int eventId, int page, int pageSize);
+
         Task<RegistrationOutcome> TryRegisterWithSeatDecrementAsync(
             int eventId,
             string studentId,

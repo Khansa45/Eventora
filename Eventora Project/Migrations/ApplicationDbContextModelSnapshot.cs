@@ -361,7 +361,7 @@ namespace Eventora_Project.Migrations
                     b.HasOne("Eventora_Project.Models.Category", "Category")
                         .WithMany("Events")
                         .HasForeignKey("CategoryId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Eventora_Project.Models.ApplicationUser", "SocietyHead")

@@ -1,4 +1,5 @@
-﻿using Eventora_Project.Models;
+﻿using Eventora_Project.Caching;
+using Eventora_Project.Models;
 using Eventora_Project.Repositories.Interfaces;
 using Eventora_Project.Repositories.Results;
 using Microsoft.AspNetCore.Authorization;
@@ -11,16 +12,19 @@ namespace Eventora_Project.Controllers
     public class SocietyHeadController : Controller
     {
         private readonly IEventRepository _events;
-        private readonly ICategoryRepository _categories;
+        private readonly ICategoryRepository _categoryRepository;
+        private readonly CategoryCache _categoryCache;
         private readonly UserManager<ApplicationUser> _userManager;
 
         public SocietyHeadController(
             IEventRepository events,
             ICategoryRepository categories,
+            CategoryCache categoryCache,
             UserManager<ApplicationUser> userManager)
         {
             _events = events;
-            _categories = categories;
+            _categoryRepository = categories;
+            _categoryCache = categoryCache;
             _userManager = userManager;
         }
 
@@ -35,7 +39,7 @@ namespace Eventora_Project.Controllers
             var userId = _userManager.GetUserId(User)!;
             var myEvents = await _events.GetForSocietyHeadAsync(userId);
 
-            ViewBag.Categories = await _categories.GetAllAsync();
+            ViewBag.Categories = await _categoryCache.GetOrderedAsync();
             return View("HeadDashboard", myEvents);
         }
 
@@ -59,7 +63,7 @@ namespace Eventora_Project.Controllers
             if (model.EventDate == default)
                 ModelState.AddModelError("EventDate", "Event date is required.");
 
-            if (!await _categories.ExistsAsync(model.CategoryId))
+            if (!await _categoryRepository.ExistsAsync(model.CategoryId))
                 ModelState.AddModelError("CategoryId", "Select a valid category.");
 
             if (model.AvailableSeats < 1 || model.AvailableSeats > 5000)
@@ -95,7 +99,7 @@ namespace Eventora_Project.Controllers
             if (model.EventDate == default)
                 ModelState.AddModelError("EventDate", "Event date is required.");
 
-            if (!await _categories.ExistsAsync(model.CategoryId))
+            if (!await _categoryRepository.ExistsAsync(model.CategoryId))
                 ModelState.AddModelError("CategoryId", "Select a valid category.");
 
             if (model.TotalCapacity < 1 || model.TotalCapacity > 5000)
@@ -163,3 +167,4 @@ namespace Eventora_Project.Controllers
         }
     }
 }
+

@@ -1,3 +1,4 @@
+﻿using Eventora_Project.Authorization;
 using Eventora_Project.Caching;
 using Eventora_Project.Data;
 using Eventora_Project.Hubs;
@@ -9,6 +10,8 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
+
+var connectionString = DatabaseReadiness.GetRequiredConnectionString(builder.Configuration);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
@@ -27,7 +30,7 @@ builder.Services.AddSession(options =>
 });
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+    options.UseSqlServer(connectionString));
 
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
 {
@@ -44,18 +47,52 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
 .AddEntityFrameworkStores<ApplicationDbContext>()
 .AddDefaultTokenProviders();
 
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy(AuthorizationPolicies.CanApproveEvents, policy =>
+        policy.RequireClaim(PermissionClaims.PermissionType, PermissionClaims.CanApproveEvents));
+
+    options.AddPolicy(AuthorizationPolicies.CanDeleteEvents, policy =>
+        policy.RequireClaim(PermissionClaims.PermissionType, PermissionClaims.CanDeleteEvents));
+
+    options.AddPolicy(AuthorizationPolicies.CanManageCategories, policy =>
+        policy.RequireClaim(PermissionClaims.PermissionType, PermissionClaims.CanManageCategories));
+
+    options.AddPolicy(AuthorizationPolicies.CanManageUsers, policy =>
+        policy.RequireClaim(PermissionClaims.PermissionType, PermissionClaims.CanManageUsers));
+
+    options.AddPolicy(AuthorizationPolicies.CanViewRegistrations, policy =>
+        policy.RequireClaim(PermissionClaims.PermissionType, PermissionClaims.CanViewRegistrations));
+});
+
 builder.Services.AddScoped<IEventRepository, EventRepository>();
 builder.Services.AddScoped<IRegistrationRepository, RegistrationRepository>();
 builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
+builder.Services.AddScoped<IUserManagementRepository, UserManagementRepository>();
 builder.Services.AddScoped<CategoryCache>();
 builder.Services.AddScoped<IEventStatusNotificationSender, EventStatusNotificationSender>();
+builder.Services.AddScoped<IUserRoleManagementService, UserRoleManagementService>();
 builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
 
 var app = builder.Build();
 
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    await DatabaseReadiness.EnsureReadyAsync(dbContext);
+}
+
+await RoleClaimsSeeder.SeedAsync(app.Services);
+
 if (args.Contains("--provision-dev-accounts", StringComparer.OrdinalIgnoreCase))
 {
     await DevelopmentIdentityProvisioner.ProvisionAsync(app.Services, app.Environment);
+    return;
+}
+
+if (args.Contains(ProductionAdminProvisioner.ProvisionCommand, StringComparer.OrdinalIgnoreCase))
+{
+    await ProductionAdminProvisioner.ProvisionAsync(app.Services);
     return;
 }
 
@@ -65,6 +102,8 @@ if (!app.Environment.IsDevelopment())
     app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
 }
+
+app.UseMiddleware<Eventora_Project.Middleware.RequestLoggingMiddleware>();
 
 app.UseHttpsRedirection();
 app.UseRouting();
@@ -83,3 +122,4 @@ app.MapControllerRoute(
     .WithStaticAssets();
 
 app.Run();
+

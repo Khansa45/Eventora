@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="Eventora Project/Eventora Project.csproj" />
+  <Project Path="Eventora.Tests/Eventora.Tests.csproj" />
 </Solution>

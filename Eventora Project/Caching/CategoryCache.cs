@@ -36,7 +36,14 @@ namespace Eventora_Project.Caching
                     .ToList();
             });
 
-            return categories ?? new List<Category>();
+            var cached = categories ?? new List<Category>();
+            return cached
+                .Select(category => new Category
+                {
+                    Id = category.Id,
+                    Name = category.Name
+                })
+                .ToList();
         }
 
         /// <summary>

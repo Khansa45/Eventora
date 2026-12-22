@@ -1,4 +1,7 @@
-﻿IF OBJECT_ID(N'[__EFMigrationsHistory]') IS NULL
+﻿SET QUOTED_IDENTIFIER ON;
+GO
+
+IF OBJECT_ID(N'[__EFMigrationsHistory]') IS NULL
 BEGIN
     CREATE TABLE [__EFMigrationsHistory] (
         [MigrationId] nvarchar(150) NOT NULL,
@@ -328,6 +331,7 @@ IF NOT EXISTS (
 BEGIN
     ALTER TABLE [Events] ADD [TotalCapacity] int NULL;
 END;
+GO
 
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
@@ -345,6 +349,7 @@ BEGIN
         GROUP BY EventId
     ) r ON e.Id = r.EventId;
 END;
+GO
 
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
@@ -359,6 +364,7 @@ BEGIN
     IF @var IS NOT NULL EXEC(N'ALTER TABLE [Events] DROP CONSTRAINT ' + @var + ';');
     ALTER TABLE [Events] ALTER COLUMN [TotalCapacity] int NOT NULL;
 END;
+GO
 
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
@@ -375,6 +381,35 @@ IF NOT EXISTS (
 BEGIN
     INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
     VALUES (N'20261120155629_AddTotalCapacity', N'10.0.0');
+END;
+
+COMMIT;
+GO
+
+BEGIN TRANSACTION;
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261220160837_RestrictCategoryEventDeletes'
+)
+BEGIN
+    ALTER TABLE [Events] DROP CONSTRAINT [FK_Events_Categories_CategoryId];
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261220160837_RestrictCategoryEventDeletes'
+)
+BEGIN
+    ALTER TABLE [Events] ADD CONSTRAINT [FK_Events_Categories_CategoryId] FOREIGN KEY ([CategoryId]) REFERENCES [Categories] ([Id]) ON DELETE NO ACTION;
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261220160837_RestrictCategoryEventDeletes'
+)
+BEGIN
+    INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+    VALUES (N'20261220160837_RestrictCategoryEventDeletes', N'10.0.0');
 END;
 
 COMMIT;

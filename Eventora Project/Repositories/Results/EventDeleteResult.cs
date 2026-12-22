@@ -1,4 +1,14 @@
-namespace Eventora_Project.Repositories.Results
+﻿namespace Eventora_Project.Repositories.Results
 {
-    public sealed record EventDeleteResult(bool Deleted, string? Title);
+    public enum EventDeleteOutcome
+    {
+        Deleted,
+        NotFound,
+        HasRegistrations
+    }
+
+    public sealed record EventDeleteResult(EventDeleteOutcome Outcome, string? Title)
+    {
+        public bool Deleted => Outcome == EventDeleteOutcome.Deleted;
+    }
 }

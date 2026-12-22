@@ -1,4 +1,5 @@
-﻿using Eventora_Project.Models;
+﻿using Eventora_Project.Caching;
+using Eventora_Project.Models;
 using Eventora_Project.Repositories.Interfaces;
 using Eventora_Project.Repositories.Results;
 using Microsoft.AspNetCore.Authorization;
@@ -17,13 +18,13 @@ namespace Eventora_Project.Controllers
 
         private readonly IEventRepository _events;
         private readonly IRegistrationRepository _registrations;
-        private readonly ICategoryRepository _categories;
+        private readonly CategoryCache _categories;
         private readonly UserManager<ApplicationUser> _userManager;
 
         public StudentController(
             IEventRepository events,
             IRegistrationRepository registrations,
-            ICategoryRepository categories,
+            CategoryCache categories,
             UserManager<ApplicationUser> userManager)
         {
             _events = events;
@@ -43,7 +44,7 @@ namespace Eventora_Project.Controllers
 
             ViewBag.MyRegistrations = registrations;
             ViewBag.RegisteredEventIds = registrations.Select(r => r.EventId).ToList();
-            ViewBag.Categories = await _categories.GetOrderedByNameAsync();
+            ViewBag.Categories = await _categories.GetOrderedAsync();
             ViewBag.RecentlyViewedEvents = await GetRecentlyViewedEventsAsync();
 
             return View("StdDashboard", approvedEvents);
@@ -137,7 +138,7 @@ namespace Eventora_Project.Controllers
                         TempData["Success"] = "Registration cancelled.";
                         break;
                     case CancellationOutcome.SeatRestoreFailed:
-                        TempData["Error"] = "Registration could not be cancelled because the event is at full capacity.";
+                        TempData["Error"] = "Registration could not be cancelled because the event seat count could not be updated. Please refresh and try again.";
                         break;
                     case CancellationOutcome.RegistrationNotFound:
                         TempData["Error"] = "Registration not found.";

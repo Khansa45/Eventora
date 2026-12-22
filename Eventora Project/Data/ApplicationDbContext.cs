@@ -17,6 +17,12 @@ namespace Eventora_Project.Data
         {
             base.OnModelCreating(builder);
 
+            builder.Entity<Event>()
+                .HasOne(e => e.Category)
+                .WithMany(c => c.Events)
+                .HasForeignKey(e => e.CategoryId)
+                .OnDelete(DeleteBehavior.Restrict);
+
             builder.Entity<Registration>()
                 .HasOne(r => r.Event)
                 .WithMany(e => e.Registrations)

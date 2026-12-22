@@ -122,7 +122,14 @@ namespace Eventora_Project.Controllers
             var result = await _userManager.CreateAsync(user, model.Password);
             if (result.Succeeded)
             {
-                await _userManager.AddToRoleAsync(user, studentRole);
+                var roleAssignment = await _userManager.AddToRoleAsync(user, studentRole);
+                if (!roleAssignment.Succeeded)
+                {
+                    await _userManager.DeleteAsync(user);
+                    TempData["Error"] = string.Join(", ", roleAssignment.Errors.Select(e => e.Description));
+                    return View(model);
+                }
+
                 await _signInManager.SignInAsync(user, isPersistent: false);
                 return RedirectByRole(studentRole);
             }

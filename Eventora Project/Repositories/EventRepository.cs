@@ -1,4 +1,4 @@
-using Dapper;
+﻿using Dapper;
 using Eventora_Project.Data;
 using Eventora_Project.Models;
 using Eventora_Project.Repositories.Interfaces;
@@ -110,24 +110,45 @@ WHERE [Id] = @Id AND [SocietyHeadId] = @SocietyHeadId;";
             string expectedStatus,
             string newStatus)
         {
-            var ev = await _context.Events.FindAsync(id);
-            if (ev == null)
+            var connectionString = _configuration.GetConnectionString("DefaultConnection")
+                ?? throw new InvalidOperationException("DefaultConnection is not configured.");
+
+            await using var connection = new SqlConnection(connectionString);
+            await connection.OpenAsync();
+
+            const string updateSql = @"
+UPDATE [Events]
+SET [Status] = @NewStatus
+OUTPUT DELETED.[Title], DELETED.[SocietyHeadId]
+WHERE [Id] = @Id AND [Status] = @ExpectedStatus;";
+
+            var updated = (await connection.QueryAsync<UpdatedEventRow>(
+                updateSql,
+                new { Id = id, ExpectedStatus = expectedStatus, NewStatus = newStatus })).FirstOrDefault();
+
+            if (updated != null)
+            {
+                return new EventStatusUpdateResult(
+                    EventStatusUpdateResultKind.Updated,
+                    updated.Title,
+                    updated.SocietyHeadId);
+            }
+
+            const string existingSql = @"
+SELECT [Title], [Status]
+FROM [Events]
+WHERE [Id] = @Id;";
+
+            var existing = await connection.QueryFirstOrDefaultAsync<ExistingEventRow>(
+                existingSql,
+                new { Id = id });
+
+            if (existing == null)
             {
                 return new EventStatusUpdateResult(EventStatusUpdateResultKind.NotFound, null);
             }
 
-
-            if (ev.Status != expectedStatus)
-            {
-                return new EventStatusUpdateResult(EventStatusUpdateResultKind.Conflict, ev.Title);
-            }
-
-            ev.Status = newStatus;
-            await _context.SaveChangesAsync();
-            return new EventStatusUpdateResult(
-                EventStatusUpdateResultKind.Updated,
-                ev.Title,
-                ev.SocietyHeadId);
+            return new EventStatusUpdateResult(EventStatusUpdateResultKind.Conflict, existing.Title);
         }
 
         public async Task<EventEditResult> UpdateOwnedEventAndRecalculateSeatsAsync(
@@ -192,20 +213,76 @@ WHERE e.Id = {model.Id} AND e.SocietyHeadId = {societyHeadId}
 
         public async Task<EventDeleteResult> DeleteWithRegistrationsAsync(int id)
         {
-            var ev = await _context.Events
-                .Include(e => e.Registrations)
-                .FirstOrDefaultAsync(e => e.Id == id);
+            var connectionString = _configuration.GetConnectionString("DefaultConnection")
+                ?? throw new InvalidOperationException("DefaultConnection is not configured.");
 
-            if (ev == null)
+            await using var connection = new SqlConnection(connectionString);
+            await connection.OpenAsync();
+            await using var transaction = await connection.BeginTransactionAsync();
+            try
             {
-                return new EventDeleteResult(false, null);
-            }
+                const string deleteSql = @"
+DECLARE @deleted TABLE ([Title] nvarchar(120));
 
-            var title = ev.Title;
-            _context.Registrations.RemoveRange(ev.Registrations);
-            _context.Events.Remove(ev);
-            await _context.SaveChangesAsync();
-            return new EventDeleteResult(true, title);
+DELETE FROM [Events]
+OUTPUT DELETED.[Title] INTO @deleted([Title])
+WHERE [Id] = @Id
+  AND NOT EXISTS (
+      SELECT 1
+      FROM [Registrations]
+      WHERE [EventId] = @Id);
+
+SELECT [Title] FROM @deleted;";
+
+                var title = await connection.QueryFirstOrDefaultAsync<string>(
+                    new CommandDefinition(deleteSql, new { Id = id }, transaction));
+
+                if (title != null)
+                {
+                    await transaction.CommitAsync();
+                    return new EventDeleteResult(EventDeleteOutcome.Deleted, title);
+                }
+
+                var existing = await connection.QueryFirstOrDefaultAsync<EventDeleteState>(
+                    new CommandDefinition(@"
+SELECT e.[Title], COUNT(r.[Id]) AS [RegistrationCount]
+FROM [Events] e
+LEFT JOIN [Registrations] r ON r.[EventId] = e.[Id]
+WHERE e.[Id] = @Id
+GROUP BY e.[Title];", new { Id = id }, transaction));
+
+                await transaction.RollbackAsync();
+
+                if (existing == null)
+                {
+                    return new EventDeleteResult(EventDeleteOutcome.NotFound, null);
+                }
+
+                if (existing.RegistrationCount > 0)
+                {
+                    return new EventDeleteResult(EventDeleteOutcome.HasRegistrations, existing.Title);
+                }
+
+                return new EventDeleteResult(EventDeleteOutcome.NotFound, existing.Title);
+            }
+            catch (SqlException ex) when (ex.Number == 547)
+            {
+                await transaction.RollbackAsync();
+
+                var existingTitle = await connection.QueryFirstOrDefaultAsync<string>(
+                    new CommandDefinition("SELECT [Title] FROM [Events] WHERE [Id] = @Id;", new { Id = id }));
+                if (existingTitle == null)
+                {
+                    return new EventDeleteResult(EventDeleteOutcome.NotFound, null);
+                }
+
+                return new EventDeleteResult(EventDeleteOutcome.HasRegistrations, existingTitle);
+            }
+            catch
+            {
+                await transaction.RollbackAsync();
+                throw;
+            }
         }
 
         public async Task<EventDeleteResult> DeleteOwnedWithRegistrationsAsync(int id, string societyHeadId)
@@ -216,14 +293,32 @@ WHERE e.Id = {model.Id} AND e.SocietyHeadId = {societyHeadId}
 
             if (ev == null)
             {
-                return new EventDeleteResult(false, null);
+                return new EventDeleteResult(EventDeleteOutcome.NotFound, null);
             }
 
             var title = ev.Title;
             _context.Registrations.RemoveRange(ev.Registrations);
             _context.Events.Remove(ev);
             await _context.SaveChangesAsync();
-            return new EventDeleteResult(true, title);
+            return new EventDeleteResult(EventDeleteOutcome.Deleted, title);
+        }
+
+        private sealed class UpdatedEventRow
+        {
+            public string? Title { get; set; }
+            public string? SocietyHeadId { get; set; }
+        }
+
+        private sealed class ExistingEventRow
+        {
+            public string? Title { get; set; }
+            public string? Status { get; set; }
+        }
+
+        private sealed class EventDeleteState
+        {
+            public string? Title { get; set; }
+            public int RegistrationCount { get; set; }
         }
     }
 }
